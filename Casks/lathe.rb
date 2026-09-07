@@ -34,8 +34,8 @@ cask "lathe" do
 
   binary "lathe"
 
-  postflight do
-    system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{staged_path}/lathe"]
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{staged_path}}/lathe"]
   end
 
   # No zap stanza required
